@@ -1,0 +1,60 @@
+# Mass-ratio analogy between asymmetric human load carriage and eclipsing binaries
+
+Code and data for a computational framework that compares human biomechanics (OpenSim spinning
+simulations with an imposed left/right mass ratio *q*<sub>body</sub>) with eclipsing binary stars
+(mass ratio *q* = M2/M1), and tests whether the two domains are statistically related through *q*.
+
+## Contents
+
+```
+data/raw/
+  bio_30sets_v4_opensim.csv       30 OpenSim sets: 10 mass-ratio levels (0.1–1.0) x 3 hand-mass configurations
+  star_295_mass_corrected.csv     295 eclipsing binaries (Terrell, Mukherjee & Wilson 1992),
+                                  masses recomputed from Kepler's third law
+analysis/
+  config.py                       paths, variables, tolerance, alpha
+  s01_match.py                    matching by mass ratio (tolerance 0.020; primary 30-system set)
+  s02_tests.py                    Spearman/Pearson tests at group, star and row level,
+                                  partial correlation controlling q, Benjamini–Hochberg FDR
+  s03_figures.py                  figures
+run_all.py                        runs all steps and checks the key results
+run_in_colab.ipynb                one-click run in Google Colab
+results/                          created by run_all.py
+```
+
+## How to reproduce
+
+**Google Colab:** open `run_in_colab.ipynb` in Colab and run the cells in order.
+
+**Local (Python ≥ 3.9):**
+```bash
+pip install -r requirements.txt
+python run_all.py
+```
+The script ends with `ALL CHECKS PASSED` when the results match those reported:
+
+| Dataset | Related pairs (FDR q < 0.05 at group and star level) | Partial Spearman controlling q |
+|---|---|---|
+| Tolerance 0.020 (438 rows, 146 stars) | 56 (coupling A 28, B 14, C 14) | 0 |
+| Primary 30 systems (90 rows) | 28 (all coupling A) | 0 |
+
+## Methods in brief
+
+- **Biomechanical variables** (OpenSim 4.5, Rajagopal 2015 model, inverse dynamics 3.9–5.5 s, 6 Hz low-pass):
+  sum of absolute joint moments (left/right, 14 DOF), their ratio, mean mechanical power (left/right),
+  whole-body centre of mass (Com x/y/z, time mean), imposed mass ratio.
+- **Matching:** every star with |q<sub>star</sub> − q<sub>body</sub>| ≤ 0.020 (sensitivity set); the 3 stars
+  nearest each target q, without repeats and excluding 3 anomalous catalogue entries (primary set).
+- **Tests:** Spearman ρ (main) and Pearson r at the group level (mean per q level, n = 10, independent),
+  star level and row level; partial correlation controlling q; BH-FDR within each test family, α = 0.05.
+- **Coupling classes** of star variables: A = function of q only, B = q appears in the formula,
+  C = not computed from q.
+
+## Citation
+
+If you use this code or data, please cite the associated article (in preparation) and this repository.
+
+## Licence
+
+Code: MIT (see `LICENSE`). Derived data: CC BY 4.0. The binary-star catalogue values originate from
+Terrell, D., Mukherjee, J. D., & Wilson, R. E. (1992), *Binary Stars: A Pictorial Atlas*; please cite the original source.
