@@ -1,0 +1,4 @@
+case,frames,rms_mean_cm,rms_max_cm,pct_frames_rms_le_2cm,max_error_mean_cm,max_error_max_cm,pct_frames_max_le_4cm
+"original OpenCap model (with Neck, pelvis_rotation limited to 360 deg)",97,2.28,3.83,22.7,9.63,12.09,0.0
+pelvis_rotation range widened (with Neck),97,2.15,2.92,29.9,9.61,10.22,0.0
+"pelvis_rotation range widened, Neck marker excluded (final)",97,1.61,2.61,92.8,3.45,6.39,81.4

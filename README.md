@@ -18,7 +18,11 @@ analysis/
   s01_match.py                    matching by mass ratio (tolerance 0.020; primary 30-system set)
   s02_tests.py                    Spearman/Pearson tests at group, star and row level,
                                   partial correlation controlling q, Benjamini–Hochberg FDR
-  s03_figures.py                  figures
+  s03_figures.py                  main figures (F01-F08)
+  s04_robustness.py               tolerance sweep, bootstrap (1,000), leave-one-q-out,
+                                  alternative matching methods, random-matching null (300)
+  s05_robustness_figures.py       robustness and IK figures (F09-F14)
+data/raw/ik_error_*.csv           inverse-kinematics marker error (OpenCap -> OpenSim)
 run_all.py                        runs all steps and checks the key results
 run_in_colab.ipynb                one-click run in Google Colab
 results/                          created by run_all.py
@@ -31,7 +35,8 @@ results/                          created by run_all.py
 **Local (Python ≥ 3.9):**
 ```bash
 pip install -r requirements.txt
-python run_all.py
+python run_all.py            # full analysis incl. robustness (about 5 min)
+python run_all.py --quick    # main analysis only (under 1 min)
 ```
 The script ends with `ALL CHECKS PASSED` when the results match those reported:
 
@@ -39,6 +44,9 @@ The script ends with `ALL CHECKS PASSED` when the results match those reported:
 |---|---|---|
 | Tolerance 0.020 (438 rows, 146 stars) | 56 (coupling A 28, B 14, C 14) | 0 |
 | Primary 30 systems (90 rows) | 28 (all coupling A) | 0 |
+
+Robustness (tolerance 0.020): 77 star-level Pearson pairs significant; the bootstrap 95% CI excludes 0 for 95 pairs;
+none of 300 random-matching replicates reaches the observed count.
 
 ## Methods in brief
 
