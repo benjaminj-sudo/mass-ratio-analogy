@@ -8,6 +8,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent
 quick = "--quick" in sys.argv
 steps = ["s01_match.py", "s02_tests.py", "s03_figures.py"] + ([] if quick else ["s04_robustness.py", "s05_robustness_figures.py"])
+print("\n=== opensim/extract_variables.py ===", flush=True)
+ext = subprocess.run([sys.executable, "extract_variables.py"], cwd=ROOT / "opensim", check=True, capture_output=True, text=True)
+print(ext.stdout.strip())
 for step in steps:
     print(f"\n=== {step} ===", flush=True)
     subprocess.run([sys.executable, step], cwd=ROOT / "analysis", check=True)
@@ -15,6 +18,7 @@ for step in steps:
 R = ROOT / "results"
 T = pd.read_csv(R / "tests_tol0020.csv"); P = pd.read_csv(R / "tests_primary30.csv")
 checks = {
+    "OpenSim outputs reproduce data/raw/bio_30sets_v4_opensim.csv": "OPENSIM EXTRACTION MATCHES" in ext.stdout,
     "tolerance 0.020: related pairs = 56": int(T.related.sum()) == 56,
     "tolerance 0.020: partial Spearman significant = 0": int((T.partial_rho_q < 0.05).sum()) == 0,
     "primary 30: related pairs = 28": int(P.related.sum()) == 28,

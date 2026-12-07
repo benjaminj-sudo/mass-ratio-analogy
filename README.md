@@ -23,6 +23,8 @@ analysis/
                                   alternative matching methods, random-matching null (300)
   s05_robustness_figures.py       robustness and IK figures (F09-F14)
 data/raw/ik_error_*.csv           inverse-kinematics marker error (OpenCap -> OpenSim)
+opensim/                          30 OpenSim models, setup files, IK motion, ID and Body Kinematics
+                                  outputs, GUI script and variable extraction (see opensim/README.md)
 run_all.py                        runs all steps and checks the key results
 run_in_colab.ipynb                one-click run in Google Colab
 results/                          created by run_all.py
@@ -38,7 +40,7 @@ pip install -r requirements.txt
 python run_all.py            # full analysis incl. robustness (about 5 min)
 python run_all.py --quick    # main analysis only (under 1 min)
 ```
-The script ends with `ALL CHECKS PASSED` when the results match those reported:
+It first checks that the OpenSim outputs in `opensim/results/` reproduce the biomechanical data, and ends with `ALL CHECKS PASSED` when the results match those reported:
 
 | Dataset | Related pairs (FDR q < 0.05 at group and star level) | Partial Spearman controlling q |
 |---|---|---|
@@ -74,6 +76,7 @@ If you use this code or data, please cite the associated article (in preparation
 ## Licence
 
 - **Code** (`analysis/`, `run_all.py`, `run_in_colab.ipynb`): MIT licence, see `LICENSE`.
-- **Data** (`data/`): CC BY 4.0, see `data/LICENSE`. The binary-star values are derived from
+- **Data** (`data/`, and the models, motion and results in `opensim/`): CC BY 4.0, see `data/LICENSE`.
+  The OpenSim models are derived from the Rajagopal et al. (2016) full-body model; please also cite it. The binary-star values are derived from
   Terrell, D., Mukherjee, J. D., & Wilson, R. E. (1992), *Binary Stars: A Pictorial Atlas*;
   please also cite the original catalogue.
