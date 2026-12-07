@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Code and data for: Evaluating a Mass-Ratio-Based Cross-Domain Analogy between Simulated Human Rotation and Eclipsing Binary Systems"
+authors:
+  - family-names: Jintraruk
+    given-names: Benjamin
+    orcid: "https://orcid.org/0009-0005-9463-0955"
+    affiliation: "Chiang Rai Rajabhat University"
+  - family-names: Surina
+    given-names: Farung
+    orcid: "https://orcid.org/0000-0002-9717-9806"
+    affiliation: "Chiang Rai Rajabhat University"
+license: MIT
+repository-code: "https://github.com/benjaminj-sudo/mass-ratio-analogy"
+keywords:
+  - cross-domain analogy
+  - mass ratio
+  - eclipsing binary systems
+  - OpenSim
+  - musculoskeletal simulation

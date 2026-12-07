@@ -60,11 +60,20 @@ none of 300 random-matching replicates reaches the observed count.
 - **Coupling classes** of star variables: A = function of q only, B = q appears in the formula,
   C = not computed from q.
 
+## Authors
+
+Benjamin Jintraruk ([ORCID 0009-0005-9463-0955](https://orcid.org/0009-0005-9463-0955)) and
+Farung Surina ([ORCID 0000-0002-9717-9806](https://orcid.org/0000-0002-9717-9806)),
+Faculty of Science and Technology, Chiang Rai Rajabhat University, Thailand.
+
 ## Citation
 
-If you use this code or data, please cite the associated article (in preparation) and this repository.
+If you use this code or data, please cite the associated article (in preparation) and this repository
+(see `CITATION.cff`, or *Cite this repository* on the GitHub page).
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Derived data: CC BY 4.0. The binary-star catalogue values originate from
-Terrell, D., Mukherjee, J. D., & Wilson, R. E. (1992), *Binary Stars: A Pictorial Atlas*; please cite the original source.
+- **Code** (`analysis/`, `run_all.py`, `run_in_colab.ipynb`): MIT licence, see `LICENSE`.
+- **Data** (`data/`): CC BY 4.0, see `data/LICENSE`. The binary-star values are derived from
+  Terrell, D., Mukherjee, J. D., & Wilson, R. E. (1992), *Binary Stars: A Pictorial Atlas*;
+  please also cite the original catalogue.
