@@ -1,5 +1,7 @@
 # Mass-ratio analogy between asymmetric human load carriage and eclipsing binaries
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/benjaminj-sudo/mass-ratio-analogy/blob/main/run_in_colab.ipynb)
+
 Code and data for a computational framework that compares human biomechanics (OpenSim spinning
 simulations with an imposed left/right mass ratio *q*<sub>body</sub>) with eclipsing binary stars
 (mass ratio *q* = M2/M1), and tests whether the two domains are statistically related through *q*.
@@ -24,7 +26,7 @@ results/                          created by run_all.py
 
 ## How to reproduce
 
-**Google Colab:** open `run_in_colab.ipynb` in Colab and run the cells in order.
+**Google Colab:** click the *Open in Colab* badge above, then *Runtime → Run all*.
 
 **Local (Python ≥ 3.9):**
 ```bash
