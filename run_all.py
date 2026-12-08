@@ -1,5 +1,5 @@
 """Run the whole analysis from raw data and check the key numbers reported in the thesis.
-Usage:  python run_all.py            (main analysis + robustness, about 5 minutes)
+Usage:  python run_all.py            (main analysis, equations, k-means + robustness, about 5 minutes)
         python run_all.py --quick    (main analysis only, under 1 minute)"""
 import subprocess, sys
 from pathlib import Path
@@ -7,7 +7,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 quick = "--quick" in sys.argv
-steps = ["s01_match.py", "s02_tests.py", "s03_figures.py"] + ([] if quick else ["s04_robustness.py", "s05_robustness_figures.py"])
+steps = ["s01_match.py", "s02_tests.py", "s03_figures.py", "s06_equations_kmeans.py", "s07_methods_figures.py"] + ([] if quick else ["s04_robustness.py", "s05_robustness_figures.py"])
 print("\n=== opensim/extract_variables.py ===", flush=True)
 ext = subprocess.run([sys.executable, "extract_variables.py"], cwd=ROOT / "opensim", check=True, capture_output=True, text=True)
 print(ext.stdout.strip())
@@ -24,6 +24,11 @@ checks = {
     "primary 30: related pairs = 28": int(P.related.sum()) == 28,
     "primary 30: partial Spearman significant = 0": int((P.partial_rho_q < 0.05).sum()) == 0,
 }
+E = pd.read_csv(R / "equations_all_pairs.csv")
+checks.update({
+    "k-means: cluster 1 has 28 pairs, all coupling class A": int((E.cluster == 1).sum()) == 28 and set(E[E.cluster == 1].coupling) == {"A"},
+    "k-means: cluster sizes 28 / 49 / 91": E.cluster.value_counts().sort_index().tolist() == [28, 49, 91],
+})
 if not quick:
     S = pd.read_csv(R / "robust_tolerance_sweep.csv"); B = pd.read_csv(R / "robust_bootstrap_1000.csv")
     N = pd.read_csv(R / "robust_random_null_300.csv")

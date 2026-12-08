@@ -22,12 +22,19 @@ analysis/
   s04_robustness.py               tolerance sweep, bootstrap (1,000), leave-one-q-out,
                                   alternative matching methods, random-matching null (300)
   s05_robustness_figures.py       robustness and IK figures (F09-F14)
+  s06_equations_kmeans.py         regression equations for all 168 pairs (5-fold CV, one-SE rule),
+                                  k-means clustering of the pairs (k = 3), Cluster 1 equations
+                                  written as star variable = f(body variable) (F15-F16)
+  s07_methods_figures.py          figures of the Methods section (fig_matching, fig_feature_redundancy)
 data/raw/ik_error_*.csv           inverse-kinematics marker error (OpenCap -> OpenSim)
 opensim/                          30 OpenSim models, setup files, IK motion, ID and Body Kinematics
                                   outputs, GUI script and variable extraction (see opensim/README.md)
 run_all.py                        runs all steps and checks the key results
 run_in_colab.ipynb                one-click run in Google Colab
 results/                          created by run_all.py
+docs/teaching_platform/index.html interactive bilingual (Thai/English) teaching page: a cartoon spinning
+                                  child and a binary star pair driven by one mass-ratio slider, with the
+                                  Cluster 1 equations, textbook formulas, a short quiz and references
 ```
 
 ## How to reproduce
@@ -50,6 +57,11 @@ It first checks that the OpenSim outputs in `opensim/results/` reproduce the bio
 Robustness (tolerance 0.020): 77 star-level Pearson pairs significant; the bootstrap 95% CI excludes 0 for 95 pairs;
 none of 300 random-matching replicates reaches the observed count.
 
+Equations and clustering (tolerance 0.020): k-means (k = 3) splits the 168 pairs into 28 / 49 / 91.
+Cluster 1 contains exactly the coupling-class A star variables (q, R_L1/a, R_L2/a, xL1/a) with every
+mass-ratio-dependent body variable; these equations also predict individual systems
+(grouped cross-validated R² 0.86–1.00), but their partial correlations controlling q are zero.
+
 ## Methods in brief
 
 - **Biomechanical variables** (OpenSim 4.5, Rajagopal 2015 model, inverse dynamics 3.9–5.5 s, 6 Hz low-pass):
@@ -61,6 +73,9 @@ none of 300 random-matching replicates reaches the observed count.
   star level and row level; partial correlation controlling q; BH-FDR within each test family, α = 0.05.
 - **Coupling classes** of star variables: A = function of q only, B = q appears in the formula,
   C = not computed from q.
+- **Equations:** linear, quadratic, reciprocal or hyperbolic functions chosen by 5-fold cross-validation
+  on the 10 condition means (one-standard-error rule), checked on the 438 pairs by grouped 5-fold
+  cross-validation; Roche quantities from a predicted q use the Eggleton (1983) formula and the exact L1 equation.
 
 ## Authors
 
