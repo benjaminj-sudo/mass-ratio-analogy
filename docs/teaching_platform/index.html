@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>หมุนตัวกับดาวคู่</title>
+<meta name="claude:search" content="สื่อการสอนแบบโต้ตอบสำหรับนักเรียน เปรียบเทียบเด็กการ์ตูนที่หมุนตัวโดยถือของหนักไม่เท่ากันสองมือ กับระบบดาวคู่การ์ตูนที่มีมวลไม่เท่ากัน เลื่อนแถบอัตราส่วนมวลแล้วดูจุดศูนย์กลางมวล Roche lobe และจุด L1 เปลี่ยน พร้อมสมการกลุ่ม C1 ที่แทนค่าให้ทันที ตารางเทียบกับสูตรในตำรา (Eggleton, Plavec) แบบทดสอบสั้น และตารางสมการ 28 คู่ สลับภาษาไทยและอังกฤษได้ มีรายการแหล่งอ้างอิงท้ายหน้า เหมือนโปสเตอร์วิทยาศาสตร์สำหรับเด็ก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for school students: bright, friendly, clear
+   IDEA a science-fair poster board: one kid spinning on the left, one cartoon star pair on the right, one shared mass-ratio dial
+   PICTURE two live stages driven by one slider: kid with uneven hand weights and moving centre-of-mass dot; binary stars with true Roche lobes, L1 and barycentre
+   COLOUR sky blue field, white boards, ink navy text, star orange and kid red as the two characters, sun yellow accent for the shared idea
+   TYPE Mali (rounded Thai display) + Sarabun text
+   LAYOUT laptop: title, then two stages side by side with the dial beneath; phone: title, stages stacked, dial sticky under them */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1726);--sky:light-dark(#2fa8ff,#123a63);--board:light-dark(#ffffff,#16233a);--ink:light-dark(#10223a,#eef4ff);--soft:light-dark(#4b5d78,#a9b8d0);--line:light-dark(#d5e3f2,#2a3b58);--kid:#ff4d4d;--star:#ff8a1f;--sun:#ffc928;--ok:#1f9d55;--tint:light-dark(#eef7ff,#13243c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mali,Sarabun,sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky);color:#fff;padding-bottom:0}
+.hero h1{font-size:clamp(30px,5vw,48px);color:#fff;text-wrap:balance}
+.langbtn{float:right;margin:0 0 8px 12px;font:600 16px Sarabun,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.langbtn:hover{background:rgba(255,255,255,.15)}
+.hero p{margin:.4em 0 0;max-width:60ch;color:#eaf6ff}
+.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.stage{background:var(--board);color:var(--ink);border-radius:22px 22px 0 0;padding:16px 16px 10px;display:flex;flex-direction:column}
+.stage h2{font-size:22px}
+.stage .who{color:var(--soft);font-size:15px;margin:2px 0 6px}
+.stage svg{width:100%;height:auto;max-height:400px;display:block;margin:auto 0}
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.rd{background:var(--tint);border-radius:12px;padding:8px 10px}
+.rd b{display:block;font-family:Mali,sans-serif;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rd span{font-size:13px;color:var(--soft)}
+.spin{animation:sp 1.6s linear infinite}
+@keyframes sp{to{stroke-dashoffset:-100}}
+@media(max-width:700px){.stages{grid-template-columns:minmax(0,1fr)}.stage{border-radius:22px}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <button id="lang" class="langbtn" type="button">English</button>
+  <h1 data-k="k0">หมุนตัวแบบมือหนักไม่เท่ากัน บอกอะไรเกี่ยวกับดาวคู่ได้บ้าง</h1>
+  <p data-k="k1">เลื่อนแถบ “อัตราส่วนมวล” ด้านล่าง แล้วดูว่าน้องหมุนตัวกับดาวคู่เปลี่ยนไปพร้อมกันอย่างไร ทั้งสองโลกใช้ตัวเลขเดียวกันคือ q = มวลข้างเบา ÷ มวลข้างหนัก</p>
+  <div class="stages">
+   <section class="stage" aria-label="kid">
+    <h2 data-k="k2">น้องหมุนตัว</h2>
+    <div class="who" data-k="k3">มองจากด้านหน้า มือขวาของน้อง (ซ้ายมือเรา) ถือถุงทรายที่หนักขึ้นเมื่อ q ลดลง</div>
+    <svg id="kid" viewBox="0 0 300 330" role="img" aria-label="เด็กการ์ตูนหมุนตัวถือถุงทราย"></svg>
+    <div class="reads" id="kidReads"></div>
+   </section>
+   <section class="stage" aria-label="stars">
+    <h2 data-k="k4">ดาวคู่</h2>
+    <div class="who" data-k="k5">ดาวหลัก (หนัก) อยู่ซ้าย ดาวรอง (เบา) อยู่ขวา เส้นประคือ Roche lobe อาณาเขตแรงโน้มถ่วงของดาวแต่ละดวง</div>
+    <svg id="stars" viewBox="-0.95 -0.62 1.9 1.24" role="img" aria-label="ดาวคู่การ์ตูนพร้อม Roche lobe"></svg>
+    <div class="reads" id="starReads"></div>
+   </section>
+  </div>
+ </div>
+</header>
+
+<style>
+.dial{position:sticky;top:0;z-index:5;background:var(--board);border-bottom:2px solid var(--line);box-shadow:0 6px 14px rgba(16,34,58,.08)}
+.dial .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px max(5vw,16px)}
+.qv{font-family:Mali,sans-serif;font-size:clamp(26px,4vw,38px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.qv small{font-size:15px;color:var(--soft);font-family:Sarabun,sans-serif}
+input[type=range]{width:100%;height:44px;accent-color:var(--star);cursor:pointer}
+.pre{display:flex;gap:6px;flex-wrap:wrap}
+.pre button,.btn{font:600 16px Sarabun,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--tint);color:var(--ink);cursor:pointer}
+.pre button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#10223a}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:700px){.dial .wrap{grid-template-columns:auto minmax(0,1fr)}.pre{grid-column:1/-1}}
+</style>
+<div class="dial">
+ <div class="wrap">
+  <div class="qv">q = <span id="qtxt">0.30</span><br><small id="qword">ข้างหนักหนักกว่า 3.3 เท่า</small></div>
+  <label for="q" style="position:absolute;left:-9999px" data-k="lab">อัตราส่วนมวล q</label>
+  <input id="q" type="range" min="0.1" max="1" step="0.01" value="0.3">
+  <div class="pre" id="pre">
+   <button data-q="0.1">0.1</button><button data-q="0.3">0.3</button><button data-q="0.5">0.5</button><button data-q="1">1.0</button>
+  </div>
+ </div>
+</div>
+
+<style>
+.eqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}
+.eq{border:2px solid var(--line);border-radius:18px;padding:16px;background:var(--board)}
+.eq h3{font-size:19px}
+.eq .tag{display:inline-block;font-size:13px;background:var(--tint);border-radius:8px;padding:1px 8px;margin:4px 0 8px;color:var(--soft)}
+.f{font-family:Mali,sans-serif;font-size:19px;overflow-wrap:anywhere}
+.sub{color:var(--soft);font-size:15px;margin:6px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.res{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.res b{font-family:Mali,sans-serif;font-size:26px;color:var(--star);white-space:nowrap}
+.res span{font-size:15px;white-space:nowrap}
+.why{font-size:15px;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.lead{max-width:70ch;color:var(--soft)}
+h2.sec{font-size:clamp(26px,3.4vw,34px)}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2 class="sec" data-k="k6">สมการวิเศษกลุ่ม C1: ใช้ร่างกายทำนายดาว</h2>
+  <p class="lead" data-k="k7">ค่าจากร่างกายของน้องถูกแทนลงสมการทันทีที่เลื่อนแถบ แล้วเทียบกับค่าจริงของดาวที่คำนวณจากสูตรฟิสิกส์ สมการได้จากการจำลองร่างกาย 30 ชุดเทียบกับดาวคู่ 146 ระบบ และตรวจด้วย 5-fold cross-validation</p>
+  <div class="eqs" id="eqs"></div>
+ </div>
+</section>
+
+
+<style>
+.book{width:100%;border-collapse:collapse;font-size:16px;margin-top:14px}
+.book th,.book td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.book th{font-family:Mali,sans-serif}
+.book td.v{font-family:Mali,sans-serif;font-size:20px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.book .bf{font-family:Mali,sans-serif;overflow-wrap:anywhere}
+.book small{display:block;color:var(--soft);font-size:13px}
+.note{margin-top:14px;background:color-mix(in srgb,var(--sun) 22%,var(--board));border-radius:14px;padding:12px 14px;font-size:15px}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2 class="sec" data-k="k8">เทียบกับสูตรในตำรา</h2>
+  <p class="lead" data-k="k9">สูตรประมาณที่ใช้ในตำราดาราศาสตร์ (สมการ 2.16–2.19) คำนวณจาก q ที่เลือก เทียบกับค่าดาวที่หน้านี้ใช้ (จุด L1 คำนวณแบบแม่นตรงจากสมการสมดุลแรง ส่วน Roche lobe ใช้สูตร Eggleton) และค่าที่สมการ C1 ทำนายจากร่างกายของน้อง ทั้งสามคอลัมน์ควรใกล้กันมาก</p>
+  <div class="scroll">
+  <table class="book stack">
+   <thead id="bookHead"></thead>
+   <tbody id="book"></tbody>
+  </table>
+  </div>
+  <p class="foot" style="margin:8px 0 0" data-k="bsrc"></p>
+  <div class="note" data-k="k10"><b>ระวังสัญลักษณ์:</b> ตำราเขียนสมการ 2.16 ว่า R<sub>L1</sub>/a แต่หมายถึง <b>ระยะจากดาวหลักถึงจุด L1</b> ในหน้านี้ใช้ <b>xL1/a</b> สำหรับระยะนั้น และใช้ <b>R_L1/a</b> สำหรับรัศมี Roche lobe ของดาวหลัก ที่ q = 0.3 สองค่านี้คือ 0.621 กับ 0.485 ซึ่งต่างกัน</div>
+ </div>
+</section>
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.map{width:100%;border-collapse:collapse;font-size:16px}
+.map th,.map td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.map th{font-family:Mali,sans-serif;font-weight:700}
+.map td:first-child{color:var(--kid);font-weight:600}.map td:last-child{color:var(--star);font-weight:600}
+.no{background:var(--tint);border-radius:18px;padding:18px}
+.no h3{font-size:21px;margin-bottom:6px}
+.no ul{margin:.3em 0 0;padding-left:1.2em}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.map{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400}}
+</style>
+<section class="band" style="background:var(--tint)">
+ <div class="wrap two">
+  <div>
+   <h2 class="sec" data-k="k11">สองโลกที่ใช้หลักเดียวกัน</h2>
+   <div class="scroll">
+   <table class="map stack">
+    <thead id="mapHead"></thead><tbody id="mapBody"></tbody>
+   </table>
+   </div>
+  </div>
+  <div class="no">
+   <h3 data-k="k12">ร่างกายบอกอะไรของดาวไม่ได้</h3>
+   <p style="margin:0" data-k="k13">ทุกความสัมพันธ์ในกลุ่ม C1 ผ่าน “q” ตัวเดียว ถ้ารู้ q อยู่แล้ว ร่างกายไม่ได้บอกอะไรเพิ่ม (partial correlation = 0) และร่างกายบอกไม่ได้ว่า</p>
+   <ul>
+    <li data-k="k14">ดาวร้อนแค่ไหน (อุณหภูมิ T)</li>
+    <li data-k="k15">ดาวสว่างแค่ไหน (ความสว่าง L)</li>
+    <li data-k="k16">ดาวตัวโตกี่เท่าดวงอาทิตย์ (รัศมี R) หรือหนักกี่กิโลกรัมจริงๆ</li>
+   </ul>
+   <p style="margin:.6em 0 0" data-k="k17">นี่คือ <b>อุปมา (analogy)</b> ที่ช่วยให้เข้าใจ ไม่ใช่ว่าร่างกายกับดาวทำงานด้วยแรงชนิดเดียวกัน ดาวใช้แรงโน้มถ่วง ร่างกายใช้กล้ามเนื้อและข้อต่อ</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
+.qz{border:2px solid var(--line);border-radius:18px;padding:16px}
+.qz p{margin:0 0 10px;font-weight:600}
+.qz .opts{display:grid;gap:8px}
+.qz button{text-align:left;font:16px Sarabun,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--board);color:var(--ink);cursor:pointer}
+.qz button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--board))}
+.qz button.wrong{border-color:var(--kid);background:color-mix(in srgb,var(--kid) 12%,var(--board))}
+.qz .fb{font-size:15px;margin-top:8px;min-height:1.5em}
+</style>
+<section class="band">
+ <div class="wrap">
+  <h2 class="sec" data-k="k18">ลองตอบดู</h2>
+  <div class="quiz" id="quiz"></div>
+ </div>
+</section>
+
+<style>
+details{border:2px solid var(--line);border-radius:18px;padding:12px 16px;margin-top:16px}
+summary{font-family:Mali,sans-serif;font-size:20px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.t28{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.t28 th,.t28 td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+.t28 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t28 td.e{font-family:Mali,sans-serif}
+.foot{color:var(--soft);font-size:14px;margin-top:18px;max-width:80ch}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <details>
+   <summary data-k="k19">สำหรับครู: สมการทั้ง 28 คู่ของกลุ่ม C1</summary>
+   <p class="foot" style="margin-top:4px" data-k="k20">R² = cross-validated R² ระดับกลุ่ม / ดาวรายดวง ส่วน F(q̂) หมายถึงทำนาย q จากแถวที่ระบุก่อน แล้วคำนวณค่าดาวด้วยสูตร Eggleton หรือสมการจุด L1 หน่วย: COM เป็นเมตร, ΣM_r เป็น N·m, P̄_r เป็นวัตต์</p>
+   <div class="scroll"><table class="t28"><thead id="t28Head"></thead><tbody id="t28"></tbody></table></div>
+  </details>
+  <p class="foot" data-k="k21">ข้อมูล: การจำลอง OpenSim 30 ชุด (ค่าเฉลี่ยต่อ q, ค่าระหว่างจุดใช้การประมาณเชิงเส้น) เทียบกับดาวคู่อุปราคา 146 ระบบจากแค็ตตาล็อกของ Terrell, Mukherjee และ Wilson ที่ |q − q<sub>target</sub>| ≤ 0.020 ภาพในหน้านี้ขยายการเลื่อนของจุดศูนย์กลางมวลให้เห็นชัดขึ้น ตัวเลขในกล่องคือค่าจริง</p>
+
+<style>
+.refs{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--tint);font-size:13px;line-height:1.5;color:var(--soft)}
+.refs h3{font-size:15px;color:var(--ink);margin-bottom:4px}
+.refs ol{margin:0;padding-left:1.4em;columns:2 340px;column-gap:28px}
+.refs li{break-inside:avoid;margin-bottom:5px;overflow-wrap:anywhere}
+.refs a{color:inherit}
+</style>
+  <aside class="refs" aria-labelledby="refh"><h3 id="refh" data-k="refh">แหล่งอ้างอิงข้อมูลและสูตร</h3><ol><li>Terrell, D.; Mukherjee, J.; Wilson, R.E. <i>Binary Stars: A Pictorial Atlas</i>; Krieger: Malabar, FL, USA, 1992.</li><li>Eggleton, P.P. Approximations to the radii of Roche lobes. <i>Astrophys. J.</i> <b>1983</b>, 268, 368–369. <a href="https://doi.org/10.1086/160960">doi:10.1086/160960</a></li><li>Plavec, M.; Kratochvíl, P. Tables for the Roche model of close binaries. <i>Bull. Astron. Inst. Czechoslov.</i> <b>1964</b>, 15, 165–170.</li><li>Hilditch, R.W. <i>An Introduction to Close Binary Stars</i>; Cambridge University Press, 2001. <a href="https://doi.org/10.1017/CBO9780511806467">doi:10.1017/CBO9780511806467</a></li><li>ฟ้ารุ่ง สุรินา บุญทิศ. <i>ดาวแปรแสงรุนแรง: ในยุคข้อมูลขนาดใหญ่และความเชื่อมโยงสู่การท่องเที่ยวท้องฟ้ามืด = Cataclysmic Variables: in big data era and links to dark sky tourism</i>; ดีเซมเบอรี่: กรุงเทพฯ, 2569 (2026); 461 หน้า. ISBN 978-616-642-611-3 (สมการ 2.16–2.19 หน้า 56–57)</li><li>Warner, B. <i>Cataclysmic Variable Stars</i>; Cambridge University Press, 1995. <a href="https://doi.org/10.1017/CBO9780511586491">doi:10.1017/CBO9780511586491</a></li><li>Uhlrich, S.D.; Falisse, A.; Kidziński, Ł.; et al. OpenCap: Human movement dynamics from smartphone videos. <i>PLOS Comput. Biol.</i> <b>2023</b>, 19, e1011462. <a href="https://doi.org/10.1371/journal.pcbi.1011462">doi:10.1371/journal.pcbi.1011462</a></li><li>Delp, S.L.; Anderson, F.C.; Arnold, A.S.; et al. OpenSim: Open-source software to create and analyze dynamic simulations of movement. <i>IEEE Trans. Biomed. Eng.</i> <b>2007</b>, 54, 1940–1950. <a href="https://doi.org/10.1109/TBME.2007.901024">doi:10.1109/TBME.2007.901024</a></li><li>Seth, A.; Hicks, J.L.; Uchida, T.K.; et al. OpenSim: Simulating musculoskeletal dynamics and neuromuscular control. <i>PLOS Comput. Biol.</i> <b>2018</b>, 14, e1006223. <a href="https://doi.org/10.1371/journal.pcbi.1006223">doi:10.1371/journal.pcbi.1006223</a></li><li>Rajagopal, A.; Dembia, C.L.; DeMers, M.S.; et al. Full-body musculoskeletal model for muscle-driven simulation of human gait. <i>IEEE Trans. Biomed. Eng.</i> <b>2016</b>, 63, 2068–2079. <a href="https://doi.org/10.1109/TBME.2016.2586891">doi:10.1109/TBME.2016.2586891</a></li><li>Lai, A.K.M.; Arnold, A.S.; Wakeling, J.M. Why are antagonist muscles co-activated in my simulation? <i>Ann. Biomed. Eng.</i> <b>2017</b>, 45, 2762–2774. <a href="https://doi.org/10.1007/s10439-017-1920-7">doi:10.1007/s10439-017-1920-7</a></li><li>Uhlrich, S.D.; Jackson, R.W.; Seth, A.; Kolesar, J.A.; Delp, S.L. Muscle coordination retraining inspired by musculoskeletal simulations reduces knee contact force. <i>Sci. Rep.</i> <b>2022</b>, 12, 9842. <a href="https://doi.org/10.1038/s41598-022-13386-9">doi:10.1038/s41598-022-13386-9</a></li><li>Benjamini, Y.; Hochberg, Y. Controlling the false discovery rate. <i>J. R. Stat. Soc. B</i> <b>1995</b>, 57, 289–300. <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">doi:10.1111/j.2517-6161.1995.tb02031.x</a></li><li>Schober, P.; Boer, C.; Schwarte, L.A. Correlation coefficients: Appropriate use and interpretation. <i>Anesth. Analg.</i> <b>2018</b>, 126, 1763–1768. <a href="https://doi.org/10.1213/ANE.0000000000002864">doi:10.1213/ANE.0000000000002864</a></li><li>Hastie, T.; Tibshirani, R.; Friedman, J. <i>The Elements of Statistical Learning</i>, 2nd ed.; Springer, 2009. <a href="https://doi.org/10.1007/978-0-387-84858-7">doi:10.1007/978-0-387-84858-7</a></li><li>MacQueen, J. Some methods for classification and analysis of multivariate observations. In <i>Proc. 5th Berkeley Symp. Math. Stat. Probab.</i>; 1967; Vol. 1, pp. 281–297.</li><li>Jintraruk, B.; Surina, F.; Nanglae, S. Evaluating a mass-ratio-based cross-domain analogy between simulated human rotation and eclipsing binary systems. <i>Dynamics</i>, in preparation.</li></ol></aside>
+ </div>
+</section>
+
+<script>
+{
+const I={"th": {"k0": "หมุนตัวแบบมือหนักไม่เท่ากัน บอกอะไรเกี่ยวกับดาวคู่ได้บ้าง", "k1": "เลื่อนแถบ “อัตราส่วนมวล” ด้านล่าง แล้วดูว่าน้องหมุนตัวกับดาวคู่เปลี่ยนไปพร้อมกันอย่างไร ทั้งสองโลกใช้ตัวเลขเดียวกันคือ q = มวลข้างเบา ÷ มวลข้างหนัก", "k2": "น้องหมุนตัว", "k3": "มองจากด้านหน้า มือขวาของน้อง (ซ้ายมือเรา) ถือถุงทรายที่หนักขึ้นเมื่อ q ลดลง", "k4": "ดาวคู่", "k5": "ดาวหลัก (หนัก) อยู่ซ้าย ดาวรอง (เบา) อยู่ขวา เส้นประคือ Roche lobe อาณาเขตแรงโน้มถ่วงของดาวแต่ละดวง", "k6": "สมการวิเศษกลุ่ม C1: ใช้ร่างกายทำนายดาว", "k7": "ค่าจากร่างกายของน้องถูกแทนลงสมการทันทีที่เลื่อนแถบ แล้วเทียบกับค่าจริงของดาวที่คำนวณจากสูตรฟิสิกส์ สมการได้จากการจำลองร่างกาย 30 ชุดเทียบกับดาวคู่ 146 ระบบ และตรวจด้วย 5-fold cross-validation", "k8": "เทียบกับสูตรในตำรา", "k9": "สูตรประมาณที่ใช้ในตำราดาราศาสตร์ (สมการ 2.16–2.19) คำนวณจาก q ที่เลือก เทียบกับค่าดาวที่หน้านี้ใช้ (จุด L1 คำนวณแบบแม่นตรงจากสมการสมดุลแรง ส่วน Roche lobe ใช้สูตร Eggleton) และค่าที่สมการ C1 ทำนายจากร่างกายของน้อง ทั้งสามคอลัมน์ควรใกล้กันมาก", "k10": "<b>ระวังสัญลักษณ์:</b> ตำราเขียนสมการ 2.16 ว่า R<sub>L1</sub>/a แต่หมายถึง <b>ระยะจากดาวหลักถึงจุด L1</b> ในหน้านี้ใช้ <b>xL1/a</b> สำหรับระยะนั้น และใช้ <b>R_L1/a</b> สำหรับรัศมี Roche lobe ของดาวหลัก ที่ q = 0.3 สองค่านี้คือ 0.621 กับ 0.485 ซึ่งต่างกัน", "k11": "สองโลกที่ใช้หลักเดียวกัน", "k12": "ร่างกายบอกอะไรของดาวไม่ได้", "k13": "ทุกความสัมพันธ์ในกลุ่ม C1 ผ่าน “q” ตัวเดียว ถ้ารู้ q อยู่แล้ว ร่างกายไม่ได้บอกอะไรเพิ่ม (partial correlation = 0) และร่างกายบอกไม่ได้ว่า", "k14": "ดาวร้อนแค่ไหน (อุณหภูมิ T)", "k15": "ดาวสว่างแค่ไหน (ความสว่าง L)", "k16": "ดาวตัวโตกี่เท่าดวงอาทิตย์ (รัศมี R) หรือหนักกี่กิโลกรัมจริงๆ", "k17": "นี่คือ <b>อุปมา (analogy)</b> ที่ช่วยให้เข้าใจ ไม่ใช่ว่าร่างกายกับดาวทำงานด้วยแรงชนิดเดียวกัน ดาวใช้แรงโน้มถ่วง ร่างกายใช้กล้ามเนื้อและข้อต่อ", "k18": "ลองตอบดู", "k19": "สำหรับครู: สมการทั้ง 28 คู่ของกลุ่ม C1", "k20": "R² = cross-validated R² ระดับกลุ่ม / ดาวรายดวง ส่วน F(q̂) หมายถึงทำนาย q จากแถวที่ระบุก่อน แล้วคำนวณค่าดาวด้วยสูตร Eggleton หรือสมการจุด L1 หน่วย: COM เป็นเมตร, ΣM_r เป็น N·m, P̄_r เป็นวัตต์", "k21": "ข้อมูล: การจำลอง OpenSim 30 ชุด (ค่าเฉลี่ยต่อ q, ค่าระหว่างจุดใช้การประมาณเชิงเส้น) เทียบกับดาวคู่อุปราคา 146 ระบบจากแค็ตตาล็อกของ Terrell, Mukherjee และ Wilson ที่ |q − q<sub>target</sub>| ≤ 0.020 ภาพในหน้านี้ขยายการเลื่อนของจุดศูนย์กลางมวลให้เห็นชัดขึ้น ตัวเลขในกล่องคือค่าจริง", "lab": "อัตราส่วนมวล q", "j0": "ถุงทรายมือขวา", "j1": "COM_z ด้านข้าง", "j2": "แรงบิดสะสมข้างขวา ΣM_r", "j3": "อัตราส่วนแรงบิด Q_M", "j4": "Roche lobe ดาวหลัก R_L1/a", "j5": "Roche lobe ดาวรอง R_L2/a", "j6": "ระยะ L1 จากดาวหลัก xL1/a", "j7": "COM ห่างดาวหลัก (×a)", "j8": "Roche lobe ดาวหลัก", "j9": "R_L1/a จาก COM_z · R² 0.998 / 0.993", "j10": "COM เลื่อนเข้าหาข้างหนัก เหมือนดาวหลักที่หนักกว่าครองพื้นที่มากกว่า สองค่านี้ขึ้นกับสัดส่วนมวลแบบเดียวกัน จึงเป็นเส้นตรง", "j11": "Roche lobe ดาวรอง", "j12": "R_L2/a จาก COM_z · R² 0.995 / 0.980", "j13": "ข้างที่เบาของร่างกายเทียบกับดาวรอง lobe ของดาวรองโตตาม q แบบโค้ง จึงต้องมีพจน์กำลังสอง", "j14": "จุดสมดุล L1", "j15": "xL1/a จาก COM_z · R² 0.994 / 0.986", "j16": "L1 คือจุดที่แรงดึงของดาวสองดวงหักล้างกัน จุดนี้เลื่อนตามสัดส่วนมวลเหมือน COM ของร่างกาย", "j17": "อัตราส่วนมวลจากแรงบิด", "j18": "q จาก ΣM_r · R² 0.997 / 0.995", "j19": "ท่าเดิมทุกครั้ง แรงบิดข้างขวาจึงโตตามมวลมือ ซึ่งแปรตาม 1/q", "j20": "อัตราส่วนมวลจาก Q_M", "j21": "q จาก Q_M · R² 0.994 / 0.991", "j22": "อัตราส่วนแรงบิดซ้าย/ขวาสะท้อนอัตราส่วนมวลซ้าย/ขวาโดยตรง เป็น “q ของร่างกาย” ที่วัดได้จริง", "j23": "ระยะดาวหลักถึง L1 (xL1/a)", "j24": "Roche lobe ดาวรอง (R_L2/a)", "j25": "(2.17) ใช้ได้ 0.1 < q < 0.8", "j26": "(2.18) Eggleton 1983, ทุกค่า q", "j27": "อัตราส่วน lobe ดาวหลัก ÷ ดาวรอง", "j28": "(2.19) ใช้ได้ 0.03 < q < 1", "j30": "สองข้างหนักเท่ากัน", "j31": "ถ้าน้องถือถุงทรายมือขวาหนักขึ้นมาก จุดศูนย์กลางมวล (COM) จะเลื่อนไปทางไหน", "j32": "ไปทางมือขวาที่หนัก", "j33": "ไปทางมือซ้ายที่เบา", "j34": "อยู่ตรงกลางเหมือนเดิม", "j35": "COM เป็นตำแหน่งที่ถ่วงด้วยมวล จึงเลื่อนเข้าหาข้างที่หนัก เหมือนจุดศูนย์กลางมวลของดาวคู่อยู่ใกล้ดาวหลัก", "j36": "เมื่อ q เข้าใกล้ 1 (มวลสองข้างเท่ากัน) Roche lobe ของดาวสองดวงเป็นอย่างไร", "j37": "ดาวหลักใหญ่กว่ามาก", "j38": "ใหญ่เท่ากัน", "j39": "ดาวรองใหญ่กว่า", "j40": "ลองเลื่อนแถบไปที่ 1.0 จะเห็น lobe สองข้างเท่ากัน และ L1 อยู่ตรงกลางพอดี", "j41": "ข้อใดที่การหมุนตัวของร่างกาย “บอกไม่ได้” เกี่ยวกับดาว", "j42": "ขนาดของ Roche lobe", "j43": "ตำแหน่งจุด L1", "j44": "อุณหภูมิของดาว", "j45": "อุณหภูมิไม่ได้ขึ้นกับ q ร่างกายจึงบอกไม่ได้ ร่างกายบอกได้เฉพาะเรื่องที่ขึ้นกับอัตราส่วนมวล", "j46": "ถูกต้อง! ", "j47": "ยังไม่ใช่ ลองใหม่นะ ", "j48": "F_R1(q̂), q̂ จากแถว 4", "j49": "F_R1(q̂), q̂ จากแถว 5", "j50": "F_R1(q̂), q̂ จากแถว 6", "j51": "F_R1(q̂), q̂ จากแถว 7", "j52": "F_R2(q̂), q̂ จากแถว 4", "j53": "F_R2(q̂), q̂ จากแถว 5", "j54": "F_R2(q̂), q̂ จากแถว 6", "j55": "F_R2(q̂), q̂ จากแถว 7", "j56": "F_L1(q̂), q̂ จากแถว 4", "j57": "F_L1(q̂), q̂ จากแถว 5", "j58": "F_L1(q̂), q̂ จากแถว 6", "j59": "F_L1(q̂), q̂ จากแถว 7", "rh": "มือขวา", "lh": "มือซ้าย", "real": "ค่าจริงของดาว", "diff": "ต่างกัน", "heavier": "ข้างหนักหนักกว่า # เท่า", "bh0": "ปริมาณ", "bh1": "สูตรในตำรา", "bh2": "ตำรา", "bh3": "ค่าดาวในหน้านี้", "bh4": "จากร่างกาย", "th1": "ดาว", "th2": "ร่างกาย", "th3": "สมการ", "mh0": "ร่างกายหมุนตัว", "mh1": "ทำไมถึงเหมือนกัน", "mh2": "ดาวคู่", "m": [["จุดศูนย์กลางมวล (COM) เลื่อนเข้าหามือที่หนัก", "ตำแหน่งที่ถ่วงด้วยมวล ยิ่งข้างไหนหนัก จุดสมดุลยิ่งอยู่ใกล้ข้างนั้น", "จุดศูนย์กลางมวล (barycentre) อยู่ใกล้ดาวหลัก"], ["แรงบิดข้อต่อข้างหนัก (ΣM_r) มากขึ้น", "ข้างที่หนักกว่า “ครอง” การเคลื่อนไหวมากกว่า", "ดาวหลักครอง Roche lobe ที่ใหญ่กว่า"], ["อัตราส่วนแรงบิดซ้าย/ขวา (Q_M)", "ท่าเดิมทุกครั้ง แรงบิดจึงเป็นสัดส่วนกับมวล", "อัตราส่วนมวล q"], ["จุดสมดุลกลางลำตัวขยับ", "จุดที่แรงสองข้างหักล้างกันเลื่อนออกจากข้างหนัก", "จุด L1 อยู่ห่างดาวหลัก"]], "title": "หมุนตัวกับดาวคู่", "kidAria": "เด็กการ์ตูนหมุนตัวถือถุงทราย", "starAria": "ดาวคู่การ์ตูนพร้อม Roche lobe", "sw": "English", "refh": "แหล่งอ้างอิงข้อมูลและสูตร", "bsrc": "ที่มาของสูตร: ฟ้ารุ่ง สุรินา บุญทิศ (2569) <i>ดาวแปรแสงรุนแรง: ในยุคข้อมูลขนาดใหญ่และความเชื่อมโยงสู่การท่องเที่ยวท้องฟ้ามืด</i> หน้า 56–57 ซึ่งรวบรวมจาก Plavec &amp; Kratochvíl (1964), Warner (1995) และ Eggleton (1983)"}, "en": {"k0": "Spinning with uneven hands: what can it tell us about binary stars?", "k1": "Move the “mass ratio” slider below and watch the spinning kid and the binary stars change together. Both worlds share one number: q = lighter mass ÷ heavier mass.", "k2": "The spinning kid", "k3": "Front view. The kid’s right hand (on your left) holds a sandbag that gets heavier as q goes down.", "k4": "The binary stars", "k5": "The primary (heavy) star is on the left, the secondary (light) star on the right. The dashed lines are the Roche lobes, each star’s zone of gravitational control.", "k6": "The C1 equations: using the body to predict the stars", "k7": "The kid’s body values are put into each equation as you move the slider, then compared with the true star value from physics formulas. The equations come from 30 body simulations matched with 146 binary systems and were checked with 5-fold cross-validation.", "k8": "Compare with the textbook formulas", "k9": "Approximate formulas from an astronomy textbook (equations 2.16–2.19) are evaluated for the chosen q and compared with the star values used on this page (L1 solved exactly from the force-balance equation, Roche lobes from the Eggleton formula) and with the C1 predictions from the kid’s body. All three columns should be very close.", "k10": "<b>Watch the symbols:</b> the textbook labels equation 2.16 as R<sub>L1</sub>/a, but it means the <b>distance from the primary to the L1 point</b>. This page uses <b>xL1/a</b> for that distance and <b>R_L1/a</b> for the Roche-lobe radius of the primary. At q = 0.3 these are 0.621 and 0.485, which are different.", "k11": "Two worlds, one idea", "k12": "What the body cannot tell us about stars", "k13": "Every C1 relation goes through one number, q. If q is already known, the body adds nothing more (partial correlation = 0), and the body cannot tell", "k14": "how hot a star is (temperature T)", "k15": "how bright a star is (luminosity L)", "k16": "how many times larger than the Sun it is (radius R), or its actual mass", "k17": "This is an <b>analogy</b> that helps understanding. The body and the stars do not work by the same force: stars use gravity, the body uses muscles and joints.", "k18": "Try these", "k19": "For teachers: all 28 C1 equations", "k20": "R² = cross-validated R² for group means / individual systems. F(q̂) means: first predict q from the row shown, then compute the star value with the Eggleton formula or the L1 equation. Units: COM in metres, ΣM_r in N·m, P̄_r in watts.", "k21": "Data: 30 OpenSim simulations (means per q, values between points linearly interpolated) compared with 146 eclipsing binary systems from the catalogue of Terrell, Mukherjee and Wilson with |q − q<sub>target</sub>| ≤ 0.020. The drawing exaggerates the shift of the centre of mass so it can be seen; the numbers in the boxes are the real values.", "lab": "Mass ratio q", "j0": "right-hand sandbag", "j1": "COM_z sideways", "j2": "right-side summed moment ΣM_r", "j3": "moment ratio Q_M", "j4": "primary Roche lobe R_L1/a", "j5": "secondary Roche lobe R_L2/a", "j6": "L1 distance from primary xL1/a", "j7": "COM distance from primary (×a)", "j8": "Roche lobe of the primary", "j9": "R_L1/a from COM_z · R² 0.998 / 0.993", "j10": "The COM moves toward the heavy side, just as the heavier primary controls more space. Both depend on the mass fraction in the same way, so the line is straight.", "j11": "Roche lobe of the secondary", "j12": "R_L2/a from COM_z · R² 0.995 / 0.980", "j13": "The light side of the body matches the secondary star. Its lobe grows with q along a curve, so a squared term is needed.", "j14": "The L1 balance point", "j15": "xL1/a from COM_z · R² 0.994 / 0.986", "j16": "L1 is where the pulls of the two stars cancel. It shifts with the mass fraction, like the body’s COM.", "j17": "Mass ratio from the moment", "j18": "q from ΣM_r · R² 0.997 / 0.995", "j19": "The motion is the same every time, so the right-side moment grows with the hand mass, which goes as 1/q.", "j20": "Mass ratio from Q_M", "j21": "q from Q_M · R² 0.994 / 0.991", "j22": "The left/right moment ratio reflects the left/right mass ratio directly. It is a measured “q of the body”.", "j23": "Primary to L1 distance (xL1/a)", "j24": "Secondary Roche lobe (R_L2/a)", "j25": "(2.17) valid for 0.1 < q < 0.8", "j26": "(2.18) Eggleton 1983, any q", "j27": "Lobe ratio, primary ÷ secondary", "j28": "(2.19) valid for 0.03 < q < 1", "j30": "both sides equally heavy", "j31": "If the kid’s right-hand sandbag gets much heavier, which way does the centre of mass (COM) move?", "j32": "toward the heavy right hand", "j33": "toward the light left hand", "j34": "it stays in the middle", "j35": "The COM is a mass-weighted position, so it moves toward the heavier side, just as a binary’s centre of mass sits near the primary.", "j36": "When q gets close to 1 (equal masses), how do the two Roche lobes compare?", "j37": "the primary’s is much larger", "j38": "they are the same size", "j39": "the secondary’s is larger", "j40": "Move the slider to 1.0: the two lobes become equal and L1 sits exactly in the middle.", "j41": "Which of these can the spinning body NOT tell us about a star?", "j42": "the size of the Roche lobe", "j43": "the position of L1", "j44": "the star’s temperature", "j45": "Temperature does not depend on q, so the body cannot tell it. The body only tells things that depend on the mass ratio.", "j46": "Correct! ", "j47": "Not quite, try again. ", "rh": "right hand", "lh": "left hand", "real": "true star value", "diff": "difference", "heavier": "heavy side is # times heavier", "bh0": "Quantity", "bh1": "Textbook formula", "bh2": "Textbook", "bh3": "Star value here", "bh4": "From the body", "th1": "Star", "th2": "Body", "th3": "Equation", "mh0": "Spinning body", "mh1": "Why they match", "mh2": "Binary stars", "m": [["The centre of mass (COM) moves toward the heavy hand", "A mass-weighted position: the heavier a side, the closer the balance point", "The centre of mass (barycentre) sits near the primary"], ["The joint moment on the heavy side (ΣM_r) grows", "The heavier side “dominates” the motion", "The primary dominates a larger Roche lobe"], ["Left/right moment ratio (Q_M)", "Same motion each time, so moments scale with mass", "The mass ratio q"], ["The balance point of the trunk shifts", "The point where the two sides cancel moves away from the heavy side", "L1 lies away from the primary"]], "title": "Spinning and binary stars", "kidAria": "Cartoon kid spinning with a sandbag", "starAria": "Cartoon binary stars with Roche lobes", "sw": "ภาษาไทย", "refh": "Sources of data and formulas", "bsrc": "Formula source: Farung Surina Boonthit (2026), <i>Cataclysmic Variables: in big data era and links to dark sky tourism</i> (in Thai), pp. 56–57, compiled from Plavec &amp; Kratochvíl (1964), Warner (1995) and Eggleton (1983).", "j48": "F_R1(q̂), q̂ from row 4", "j49": "F_R1(q̂), q̂ from row 5", "j50": "F_R1(q̂), q̂ from row 6", "j51": "F_R1(q̂), q̂ from row 7", "j52": "F_R2(q̂), q̂ from row 4", "j53": "F_R2(q̂), q̂ from row 5", "j54": "F_R2(q̂), q̂ from row 6", "j55": "F_R2(q̂), q̂ from row 7", "j56": "F_L1(q̂), q̂ from row 4", "j57": "F_L1(q̂), q̂ from row 5", "j58": "F_L1(q̂), q̂ from row 6", "j59": "F_L1(q̂), q̂ from row 7"}};
+let lang='th';try{const sv=localStorage.getItem('spinLang');if(sv==='en'||sv==='th')lang=sv}catch(e){}
+const t=k=>(I[lang]&&I[lang][k]!==undefined)?I[lang][k]:I.th[k];
+const Q=[.1,.2,.3,.4,.5,.6,.7,.8,.9,1];
+const COMZ=[-.0454,-.0643,-.0769,-.0860,-.0928,-.0982,-.1025,-.1060,-.1089,-.1114];
+const SMR=[108345.9,51065.4,31977.0,22436.3,16713.6,12898.6,10175.8,8139.8,6583.0,5368.9];
+const QM=[.0489,.1038,.1658,.2363,.3172,.4110,.5211,.6515,.8057,.9879];
+const lerp=(A,q)=>{let i=Math.min(8,Math.max(0,Math.floor((q-.1)/.1+1e-9)));const t=(q-Q[i])/(Q[i+1]-Q[i]);return A[i]+(A[i+1]-A[i])*t};
+const egg=x=>.49*x**(2/3)/(.6*x**(2/3)+Math.log(1+x**(1/3)));
+const xl1=q=>{let a=1e-4,b=1-1e-4;const f=x=>1/x**2-q/(1-x)**2-(1+q)*(x-q/(1+q));for(let k=0;k<60;k++){const m=(a+b)/2;f(m)>0?a=m:b=m}return(a+b)/2};
+const f3=v=>v.toFixed(3),pct=(a,b)=>Math.abs(a-b)/b*100;
+const $=id=>document.getElementById(id);
+const kid=$('kid'),stars=$('stars');
+
+function drawKid(q){
+ const mR=17.573/q-17.1155, s=Math.min(1,Math.sqrt(mR/158.6)), bag=14+46*s;
+ const cz=lerp(COMZ,q), sh=(cz-COMZ[9])/(COMZ[0]-COMZ[9])*46;
+ const hx=96,hy=232,lx=204;
+ kid.innerHTML=`
+ <ellipse cx="150" cy="318" rx="92" ry="9" fill="currentColor" opacity=".12"/>
+ <ellipse class="spin" cx="150" cy="300" rx="100" ry="20" fill="none" stroke="var(--sun)" stroke-width="5" stroke-linecap="round" stroke-dasharray="60 40" pathLength="200"/>
+ <rect x="128" y="250" width="18" height="62" rx="9" fill="#3a4a6b"/><rect x="154" y="250" width="18" height="62" rx="9" fill="#2f3d5a"/>
+ <ellipse cx="135" cy="314" rx="16" ry="7" fill="#1d2738"/><ellipse cx="165" cy="314" rx="16" ry="7" fill="#1d2738"/>
+ <path d="M112 140 Q150 126 188 140 L196 252 Q150 262 104 252 Z" fill="var(--kid)"/>
+ <path d="M150 128 L188 140 L196 252 Q172 258 150 259 Z" fill="#000" opacity=".1"/>
+ <path d="M114 146 Q100 190 ${hx} ${hy-14}" stroke="#ffcf9e" stroke-width="16" stroke-linecap="round" fill="none"/>
+ <path d="M186 146 Q200 190 ${lx} ${hy-14}" stroke="#ffcf9e" stroke-width="16" stroke-linecap="round" fill="none"/>
+ <line x1="${hx}" y1="${hy-8}" x2="${hx}" y2="${hy+8}" stroke="#7a5a32" stroke-width="3"/>
+ <path d="M${hx-bag/2} ${hy+8} q0 ${bag*0.95} ${bag/2} ${bag*0.95} q${bag/2} 0 ${bag/2} -${bag*0.95} z" fill="#c98b3d"/>
+ <path d="M${hx} ${hy+8} q${bag/2} 0 ${bag/2} 0 q0 ${bag*0.95} -${bag/2} ${bag*0.95} z" fill="#000" opacity=".12"/>
+ <text x="${hx}" y="${hy+8+bag*0.6}" text-anchor="middle" font-family="Mali" font-size="13" fill="#fff">${mR<10?mR.toFixed(1):Math.round(mR)} kg</text>
+ <circle cx="${lx}" cy="${hy+2}" r="9" fill="#9fb3cf"/>
+ <circle cx="150" cy="92" r="40" fill="#ffcf9e"/>
+ <path d="M110 86 Q114 46 150 48 Q188 46 190 86 Q172 66 150 70 Q126 66 110 86 Z" fill="#3b2a1c"/>
+ <circle cx="136" cy="94" r="5" fill="#10223a"/><circle cx="164" cy="94" r="5" fill="#10223a"/>
+ <circle cx="138" cy="92" r="1.6" fill="#fff"/><circle cx="166" cy="92" r="1.6" fill="#fff"/>
+ <path d="M138 110 Q150 120 162 110" stroke="#10223a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <circle cx="124" cy="106" r="6" fill="#ff8a8a" opacity=".6"/><circle cx="176" cy="106" r="6" fill="#ff8a8a" opacity=".6"/>
+ <line x1="150" y1="140" x2="150" y2="300" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>
+ <circle cx="${150-sh}" cy="196" r="11" fill="var(--sun)" stroke="#10223a" stroke-width="3"/>
+ <path d="M${150-sh-6} 196 h12 M${150-sh} 190 v12" stroke="#10223a" stroke-width="3"/>
+ <text x="${150-sh}" y="178" text-anchor="middle" font-family="Mali" font-size="14" fill="currentColor" paint-order="stroke" stroke="var(--board)" stroke-width="4">COM</text>
+ <text x="${hx-bag/2-6}" y="${hy+12+bag/2}" text-anchor="end" font-family="Sarabun" font-size="14" fill="currentColor" paint-order="stroke" stroke="var(--board)" stroke-width="4">${t('rh')}</text>
+ <text x="${lx+14}" y="${hy+7}" text-anchor="start" font-family="Sarabun" font-size="14" fill="currentColor" paint-order="stroke" stroke="var(--board)" stroke-width="4">${t('lh')}</text>`;
+ $('kidReads').innerHTML=[[`${mR<10?mR.toFixed(2):mR.toFixed(1)} kg`,t('j0')],[`${(cz*100).toFixed(2)} cm`,t('j1')],[`${(lerp(SMR,q)/1000).toFixed(1)} kN·m`,t('j2')],[f3(lerp(QM,q)),t('j3')]].map(r=>`<div class="rd"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+}
+
+function lobe(cx,mu1,mu2,x1,x2,phiL,dir){
+ const P=(x,y)=>-mu1/Math.hypot(x-x1,y)-mu2/Math.hypot(x-x2,y)-.5*(x*x+y*y);
+ const pts=[];
+ for(let k=0;k<=96;k++){const t=k/96*2*Math.PI,c=Math.cos(t),s=Math.sin(t);let r=.005,st=.01,prev=r;
+  while(r<1.2&&P(cx+r*c,r*s)<phiL){prev=r;r+=st}
+  let a=prev,b=r;for(let i=0;i<30;i++){const m=(a+b)/2;P(cx+m*c,m*s)<phiL?a=m:b=m}
+  pts.push(`${(cx+a*c).toFixed(4)},${(a*s).toFixed(4)}`)}
+ return pts.join(' ');
+}
+function face(x,r,col,happy){return `<circle cx="${x}" cy="0" r="${r}" fill="${col}"/><circle cx="${x+r*.25}" cy="${-r*.25}" r="${r*.55}" fill="#fff" opacity=".18"/>
+ <circle cx="${x-r*.32}" cy="${-r*.12}" r="${r*.1}" fill="#10223a"/><circle cx="${x+r*.32}" cy="${-r*.12}" r="${r*.1}" fill="#10223a"/>
+ <path d="M${x-r*.3} ${r*.2} Q${x} ${r*(happy?.5:.35)} ${x+r*.3} ${r*.2}" stroke="#10223a" stroke-width="${r*.09}" fill="none" stroke-linecap="round"/>`}
+
+function drawStars(q){
+ const mu2=q/(1+q),mu1=1-mu2,x1=-mu2,x2=mu1,xl=xl1(q),xL=x1+xl;
+ const P=(x,y)=>-mu1/Math.hypot(x-x1,y)-mu2/Math.hypot(x-x2,y)-.5*(x*x+y*y);
+ const phiL=P(xL,0)-1e-9, sx=-0.12;
+ const rl1=egg(1/q),rl2=egg(q);
+ stars.innerHTML=`<g transform="translate(${sx} 0) scale(0.78)">
+  ${Array.from({length:22},(_,i)=>{let s=(i*7919+13)%997/997,t=(i*104729+7)%991/991;return `<circle cx="${(s*2.6-1.15).toFixed(3)}" cy="${(t*1.5-.75).toFixed(3)}" r="${(.004+.006*((i*31)%5)/5).toFixed(4)}" fill="var(--sun)" opacity=".6"/>`}).join('')}
+  <polygon points="${lobe(x1,mu1,mu2,x1,x2,phiL)}" fill="var(--star)" fill-opacity=".1" stroke="var(--star)" stroke-width=".008" stroke-dasharray=".03 .02"/>
+  <polygon points="${lobe(x2,mu1,mu2,x1,x2,phiL)}" fill="#ffb44d" fill-opacity=".1" stroke="#e6a100" stroke-width=".008" stroke-dasharray=".03 .02"/>
+  ${face(x1,Math.max(.09,.62*rl1*.62),'var(--star)',1)}
+  ${face(x2,Math.max(.05,.62*rl2*.62),'#ffd166',0)}
+  <circle cx="0" cy="0" r=".028" fill="var(--sun)" stroke="#10223a" stroke-width=".012"/>
+  <path d="M-.016 0 h.032 M0 -.016 v.032" stroke="#10223a" stroke-width=".01"/>
+  <circle cx="${xL}" cy="0" r=".02" fill="#fff" stroke="#10223a" stroke-width=".01"/>
+  <text x="0" y="-.09" text-anchor="middle" font-family="Mali" font-size=".07" fill="currentColor" paint-order="stroke" stroke="var(--board)" stroke-width=".02">COM</text>
+  <text x="${xL}" y=".12" text-anchor="middle" font-family="Mali" font-size=".07" fill="currentColor" paint-order="stroke" stroke="var(--board)" stroke-width=".02">L1</text>
+ </g>`;
+ $('starReads').innerHTML=[[f3(rl1),t('j4')],[f3(rl2),t('j5')],[f3(xl),t('j6')],[f3(mu2),t('j7')]].map(r=>`<div class="rd"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+ return {rl1,rl2,xl};
+}
+
+function drawEqs(q,tr){
+ const cz=lerp(COMZ,q),sm=lerp(SMR,q),qm=lerp(QM,q);
+ const E=[
+  {t:t('j8'),tag:t('j9'),f:'R_L1/a = 0.7109 + 2.946 × COM_z',s:`= 0.7109 + 2.946 × (${cz.toFixed(4)} m)`,v:.7109+2.946*cz,real:tr.rl1,why:t('j10')},
+  {t:t('j11'),tag:t('j12'),f:'R_L2/a = 0.1384 − 1.185 × COM_z + 8.563 × COM_z²',s:`= 0.1384 − 1.185 × (${cz.toFixed(4)}) + 8.563 × (${cz.toFixed(4)})²`,v:.1384-1.185*cz+8.563*cz*cz,real:tr.rl2,why:t('j13')},
+  {t:t('j14'),tag:t('j15'),f:'xL1/a = 0.866 + 3.228 × COM_z',s:`= 0.866 + 3.228 × (${cz.toFixed(4)} m)`,v:.866+3.228*cz,real:tr.xl,why:t('j16')},
+  {t:t('j17'),tag:t('j18'),f:'q = 1 ÷ (0.5889 + 0.00008383 × ΣM_r)',s:`= 1 ÷ (0.5889 + 0.00008383 × ${Math.round(sm)} N·m)`,v:1/(.5889+8.383e-5*sm),real:q,why:t('j19')},
+  {t:t('j20'),tag:t('j21'),f:'q = 0.0424 + 1.627 × Q_M − 0.6801 × Q_M²',s:`= 0.0424 + 1.627 × ${qm.toFixed(3)} − 0.6801 × ${qm.toFixed(3)}²`,v:.0424+1.627*qm-.6801*qm*qm,real:q,why:t('j22')}
+ ];
+ $('eqs').innerHTML=E.map(e=>`<article class="eq"><h3>${e.t}</h3><div class="tag">${e.tag}</div><div class="f">${e.f}</div><div class="sub">${e.s}</div>
+  <div class="res"><b>${f3(e.v)}</b><span>${t('real')} ${f3(e.real)}</span><span>${t('diff')} ${pct(e.v,e.real).toFixed(1)}%</span></div><div class="why">${e.why}</div></article>`).join('');
+}
+
+
+function drawBook(q,tr){
+ const cz=lerp(COMZ,q),rb1=.7109+2.946*cz,rb2=.1384-1.185*cz+8.563*cz*cz,xb=.866+3.228*cz;
+ const R=[
+  [t('j23'),'0.500 − 0.227 log q','(2.16) Plavec & Kratochvil 1964, 0.1 < q < 10',.5-.227*Math.log10(q),tr.xl,xb],
+  [t('j24'),'0.462 [q/(1+q)]^(1/3)',t('j25'),.462*Math.cbrt(q/(1+q)),tr.rl2,rb2],
+  [t('j24'),'0.49q^(2/3) ÷ [0.6q^(2/3) + ln(1+q^(1/3))]',t('j26'),egg(q),tr.rl2,rb2],
+  [t('j27'),'(M1/M2)^0.45 = q^(−0.45)',t('j28'),q**-.45,tr.rl1/tr.rl2,rb1/rb2]];
+ $('book').innerHTML=R.map(r=>`<tr><td data-l="${t('bh0')}">${r[0]}</td><td data-l="${t('bh1')}" class="bf">${r[1]}<small>${r[2]}</small></td><td data-l="${t('bh2')}" class="v">${f3(r[3])}</td><td data-l="${t('bh3')}" class="v">${f3(r[4])}</td><td data-l="${t('bh4')}" class="v" style="color:var(--star)">${f3(r[5])}</td></tr>`).join('');
+ $('bookHead').innerHTML=`<tr><th>${t('bh0')}</th><th>${t('bh1')}</th><th>${t('bh2')}</th><th>${t('bh3')}</th><th>${t('bh4')}</th></tr>`;
+}
+function words(q){const r=1/q;return q>=.995?t('j30'):t('heavier').replace('#',r.toFixed(1))}
+const inp=$('q');
+function update(){const q=+inp.value;$('qtxt').textContent=q.toFixed(2);$('qword').textContent=words(q);
+ drawKid(q);const tr=drawStars(q);drawEqs(q,tr);drawBook(q,tr);
+ document.querySelectorAll('#pre button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.q-q)<.001))}
+inp.addEventListener('input',update);
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inp.value=b.dataset.q;update()});
+
+const QZf=()=>[
+ {p:t('j31'),o:[t('j32'),t('j33'),t('j34')],a:0,w:t('j35')},
+ {p:t('j36'),o:[t('j37'),t('j38'),t('j39')],a:1,w:t('j40')},
+ {p:t('j41'),o:[t('j42'),t('j43'),t('j44')],a:2,w:t('j45')}
+];
+function drawQuiz(){const QZ=QZf();$('quiz').innerHTML=QZ.map((z,i)=>`<div class="qz" data-i="${i}"><p>${i+1}. ${z.p}</p><div class="opts">${z.o.map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`).join('')}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.qz'),z=QZf()[+box.dataset.i],j=+b.dataset.j;
+ box.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(j===z.a?'right':'wrong');
+ box.querySelector('.fb').textContent=(j===z.a?t('j46'):t('j47'))+(j===z.a?z.w:'')});
+
+const T=()=>[
+ ['q','COM_x','0.604 + 21.85·COM_x + 246.8·COM_x²','0.940 / 0.875'],['q','COM_y','217.8 − 440.3·COM_y + 222.6·COM_y²','0.940 / 0.883'],['q','COM_z','0.6933 + 22.69·COM_z + 224.7·COM_z²','0.940 / 0.856'],['q','q_body','0.00355 + 0.9951·q_body','1.000 / 0.999'],['q','P̄_r','1 / (1.604 − 0.158·P̄_r)','0.998 / 0.995'],['q','ΣM_r','1 / (0.5889 + 8.383×10⁻⁵·ΣM_r)','0.997 / 0.995'],['q','Q_M','0.0424 + 1.627·Q_M − 0.6801·Q_M²','0.994 / 0.991'],
+ ['R_L1/a','COM_x','0.6988 + 3.088·COM_x','0.998 / 0.991'],['R_L1/a','COM_y','3.462 − 2.932·COM_y','0.998 / 0.990'],['R_L1/a','COM_z','0.7109 + 2.946·COM_z','0.998 / 0.993'],['R_L1/a','q_body',t('j48'),'1.000 / 0.997'],['R_L1/a','P̄_r',t('j49'),'0.999 / 0.995'],['R_L1/a','ΣM_r',t('j50'),'0.999 / 0.995'],['R_L1/a','Q_M',t('j51'),'0.986 / 0.979'],
+ ['R_L2/a','COM_x','0.1434 − 1.315·COM_x + 9.407·COM_x²','0.995 / 0.982'],['R_L2/a','COM_y','6.502 − 14.74·COM_y + 8.485·COM_y²','0.995 / 0.982'],['R_L2/a','COM_z','0.1384 − 1.185·COM_z + 8.563·COM_z²','0.995 / 0.980'],['R_L2/a','q_body',t('j52'),'1.000 / 0.997'],['R_L2/a','P̄_r',t('j53'),'0.999 / 0.995'],['R_L2/a','ΣM_r',t('j54'),'0.999 / 0.995'],['R_L2/a','Q_M',t('j55'),'0.988 / 0.982'],
+ ['xL1/a','COM_x','0.8528 + 3.383·COM_x','0.994 / 0.984'],['xL1/a','COM_y','3.881 − 3.213·COM_y','0.994 / 0.984'],['xL1/a','COM_z','0.866 + 3.228·COM_z','0.994 / 0.986'],['xL1/a','q_body',t('j56'),'1.000 / 0.997'],['xL1/a','P̄_r',t('j57'),'0.999 / 0.995'],['xL1/a','ΣM_r',t('j58'),'0.999 / 0.995'],['xL1/a','Q_M',t('j59'),'0.987 / 0.981']];
+function drawT28(){$('t28Head').innerHTML=`<tr><th>#</th><th>${t('th1')}</th><th>${t('th2')}</th><th>${t('th3')}</th><th>R²</th></tr>`;$('t28').innerHTML=T().map((r,i)=>`<tr><td class="n">${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td class="e">${r[0]} = ${r[2]}</td><td class="n">${r[3]}</td></tr>`).join('')}
+function drawMap(){$('mapHead').innerHTML=`<tr><th>${t('mh0')}</th><th>${t('mh1')}</th><th>${t('mh2')}</th></tr>`;
+ $('mapBody').innerHTML=t('m').map(r=>`<tr><td data-l="${t('mh0')}">${r[0]}</td><td data-l="${t('mh1')}">${r[1]}</td><td data-l="${t('mh2')}">${r[2]}</td></tr>`).join('')}
+function applyLang(){document.documentElement.lang=lang;document.title=t('title');
+ document.querySelectorAll('[data-k]').forEach(el=>{el.innerHTML=t(el.dataset.k)});
+ $('kid').setAttribute('aria-label',t('kidAria'));$('stars').setAttribute('aria-label',t('starAria'));
+ $('lang').textContent=t('sw');$('lang').setAttribute('lang',lang==='th'?'en':'th');
+ drawMap();drawQuiz();drawT28();update()}
+$('lang').addEventListener('click',()=>{lang=lang==='th'?'en':'th';try{localStorage.setItem('spinLang',lang)}catch(e){};applyLang()});
+applyLang();
+}
+</script>
+</body>
+</html>
