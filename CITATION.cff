@@ -1,10 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
-title: "Code and data for: Evaluating a Mass-Ratio-Based Cross-Domain Analogy between Simulated Human Rotation and Eclipsing Binary Systems"
+title: "Code and data for: Teaching Binary-Star Physics through Human Rotation: A Computationally Evaluated Mass-Ratio Analogy"
 authors:
   - family-names: Jintraruk
     given-names: Benjamin
     orcid: "https://orcid.org/0009-0005-9463-0955"
+    affiliation: "Chiang Rai Rajabhat University; Princess Chulabhorn Science High School Chiang Rai"
+  - family-names: Nanglae
+    given-names: Suruswadee
+    orcid: "https://orcid.org/0009-0002-8168-2981"
     affiliation: "Chiang Rai Rajabhat University"
   - family-names: Surina
     given-names: Farung
@@ -12,9 +16,11 @@ authors:
     affiliation: "Chiang Rai Rajabhat University"
 license: MIT
 repository-code: "https://github.com/benjaminj-sudo/mass-ratio-analogy"
+url: "https://spin-binary.web.app"
 keywords:
-  - cross-domain analogy
+  - binary stars
   - mass ratio
-  - eclipsing binary systems
+  - Roche geometry
+  - instructional analogy
   - OpenSim
-  - musculoskeletal simulation
+  - physics education

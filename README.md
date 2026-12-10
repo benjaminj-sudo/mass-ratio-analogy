@@ -1,8 +1,10 @@
-# Mass-ratio analogy between asymmetric human load carriage and eclipsing binaries
+# Teaching binary-star physics through human rotation: a computationally evaluated mass-ratio analogy
+
+**Interactive learning tool:** https://spin-binary.web.app (English/Thai, no installation or login)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/benjaminj-sudo/mass-ratio-analogy/blob/main/run_in_colab.ipynb)
 
-Code and data for a computational framework that compares human biomechanics (OpenSim spinning
+Code, data and teaching resource for a computational framework that compares human biomechanics (OpenSim spinning
 simulations with an imposed left/right mass ratio *q*<sub>body</sub>) with eclipsing binary stars
 (mass ratio *q* = M2/M1), and tests whether the two domains are statistically related through *q*.
 
@@ -32,9 +34,11 @@ opensim/                          30 OpenSim models, setup files, IK motion, ID 
 run_all.py                        runs all steps and checks the key results
 run_in_colab.ipynb                one-click run in Google Colab
 results/                          created by run_all.py
-docs/teaching_platform/index.html interactive bilingual (Thai/English) teaching page: a cartoon spinning
-                                  child and a binary star pair driven by one mass-ratio slider, with the
-                                  Cluster 1 equations, textbook formulas, a short quiz and references
+docs/teaching_platform/index.html interactive bilingual (Thai/English) learning tool, also hosted at
+                                  https://spin-binary.web.app: a spinning figure and a binary star pair driven
+                                  by one mass-ratio slider, with the Cluster 1 equations, textbook formulas,
+                                  a short quiz and references (single self-contained HTML file)
+docs/teaching_platform/fig_learning_tool.png  screenshot of the tool (English, q = 0.3)
 ```
 
 ## How to reproduce
@@ -54,17 +58,22 @@ It first checks that the OpenSim outputs in `opensim/results/` reproduce the bio
 | Tolerance 0.020 (438 rows, 146 stars) | 56 (coupling A 28, B 14, C 14) | 0 |
 | Primary 30 systems (90 rows) | 28 (all coupling A) | 0 |
 
+Of the 56 related pairs (tolerance 0.020), 8 involve *q*<sub>body</sub> itself, so 48 can be tested with the partial
+correlation; none remains significant with partial Spearman, while partial Pearson retains 18 (all coupling A),
+consistent with non-linear dependence on *q*. Assigning q̂ = *q*<sub>body</sub> directly gives R² = 0.9986 over the 438 pairs.
+
 Robustness (tolerance 0.020): 77 star-level Pearson pairs significant; the bootstrap 95% CI excludes 0 for 95 pairs;
 none of 300 random-matching replicates reaches the observed count.
 
-Equations and clustering (tolerance 0.020): k-means (k = 3) splits the 168 pairs into 28 / 49 / 91.
+Equations and clustering (tolerance 0.020): k-means (k = 3) splits the 168 pairs into 28 / 49 / 91
+(median pair-level grouped CV R²: 0.976 / −0.219 / −0.320; median |ρ|: 1.000 / 0.828 / 0.152).
 Cluster 1 contains exactly the coupling-class A star variables (q, R_L1/a, R_L2/a, xL1/a) with every
 mass-ratio-dependent body variable; these equations also predict individual systems
 (grouped cross-validated R² 0.86–1.00), but their partial correlations controlling q are zero.
 
 ## Methods in brief
 
-- **Biomechanical variables** (OpenSim 4.5, Rajagopal 2015 model, inverse dynamics 3.9–5.5 s, 6 Hz low-pass):
+- **Biomechanical variables** (OpenSim 4.5, Rajagopal et al. 2016 model, inverse dynamics 3.9–5.5 s, 6 Hz low-pass):
   sum of absolute joint moments (left/right, 14 DOF), their ratio, mean mechanical power (left/right),
   whole-body centre of mass (Com x/y/z, time mean), imposed mass ratio.
 - **Matching:** every star with |q<sub>star</sub> − q<sub>body</sub>| ≤ 0.020 (sensitivity set); the 3 stars
@@ -79,18 +88,22 @@ mass-ratio-dependent body variable; these equations also predict individual syst
 
 ## Authors
 
-Benjamin Jintraruk ([ORCID 0009-0005-9463-0955](https://orcid.org/0009-0005-9463-0955)) and
-Farung Surina ([ORCID 0000-0002-9717-9806](https://orcid.org/0000-0002-9717-9806)),
-Faculty of Science and Technology, Chiang Rai Rajabhat University, Thailand.
+- Benjamin Jintraruk ([ORCID 0009-0005-9463-0955](https://orcid.org/0009-0005-9463-0955)),
+  Chiang Rai Rajabhat University and Princess Chulabhorn Science High School Chiang Rai, Thailand
+- Suruswadee Nanglae ([ORCID 0009-0002-8168-2981](https://orcid.org/0009-0002-8168-2981)),
+  Chiang Rai Rajabhat University, Thailand
+- Farung Surina ([ORCID 0000-0002-9717-9806](https://orcid.org/0000-0002-9717-9806)), corresponding author
+  (sc_farung@crru.ac.th), Chiang Rai Rajabhat University, Thailand
 
 ## Citation
 
-If you use this code or data, please cite the associated article (in preparation) and this repository
+If you use this code or data, please cite the associated article, Jintraruk B, Nanglae S and Surina F, *Teaching binary-star physics through
+human rotation: a computationally evaluated mass-ratio analogy* (submitted to *Physics Education*), and this repository
 (see `CITATION.cff`, or *Cite this repository* on the GitHub page).
 
 ## Licence
 
-- **Code** (`analysis/`, `run_all.py`, `run_in_colab.ipynb`): MIT licence, see `LICENSE`.
+- **Code** (`analysis/`, `run_all.py`, `run_in_colab.ipynb`, `docs/teaching_platform/`): MIT licence, see `LICENSE`.
 - **Data** (`data/`, and the models, motion and results in `opensim/`): CC BY 4.0, see `data/LICENSE`.
   The OpenSim models are derived from the Rajagopal et al. (2016) full-body model; please also cite it. The binary-star values are derived from
   Terrell, D., Mukherjee, J. D., & Wilson, R. E. (1992), *Binary Stars: A Pictorial Atlas*;
